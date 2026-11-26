@@ -1,0 +1,64 @@
+<section class="pagina">
+    <header class="pagina-topo">
+        <h1>Estatísticas da partida</h1>
+        <p>Desempenho individual por atleta e jogo</p>
+    </header>
+
+    {{#if partida}}
+    <div class="jogo-card">
+        <span class="rotulo">Jogo</span>
+        <strong class="jogo-confronto">
+            {{partida.equipeCasa.nome}}
+            {{#if mostrarPlacar}}<span class="placar">{{partida.placar_casa}} × {{partida.placar_visitante}}</span>{{else}}<span class="vs-inline">×</span>{{/if}}
+            {{partida.equipeVisitante.nome}}
+        </strong>
+        <span class="jogo-data">{{dataCompleta partida.data}}</span>
+        <form class="seletor" method="get" action="/estatisticas">
+            <label class="sr-only" for="partida">Escolher outra partida</label>
+            <select class="controle" id="partida" name="partida">
+                {{#each partidas}}
+                <option value="{{id_partida}}" {{#if selecionada}}selected{{/if}}>{{dataCurta data}} — {{equipeCasa.nome}} × {{equipeVisitante.nome}}</option>
+                {{/each}}
+            </select>
+            <button class="button button-secundario" type="submit">Ver estatísticas</button>
+        </form>
+    </div>
+
+    {{#if estatisticas.length}}
+    <div class="tabela-card">
+        <table class="tabela">
+            <thead>
+                <tr>
+                    <th scope="col">Atleta</th>
+                    <th scope="col">Equipe</th>
+                    <th scope="col" class="num">Pts</th>
+                    <th scope="col" class="num">Reb</th>
+                    <th scope="col" class="num">Ast</th>
+                    <th scope="col" class="num">Faltas</th>
+                    <th scope="col" class="num">Min</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{#each estatisticas}}
+                <tr>
+                    <td><strong>{{atleta.nome}}</strong></td>
+                    <td>{{#if atleta.equipe.nome}}{{atleta.equipe.nome}}{{else}}—{{/if}}</td>
+                    <td class="num">{{pontos}}</td>
+                    <td class="num">{{rebotes}}</td>
+                    <td class="num">{{assistencias}}</td>
+                    <td class="num">{{faltas}}</td>
+                    <td class="num">{{decimal minutos_jogados}}</td>
+                </tr>
+                {{/each}}
+            </tbody>
+        </table>
+    </div>
+    {{else}}
+    <p class="vazio">Ainda não há estatísticas registradas para esta partida.</p>
+    {{/if}}
+
+    <p class="nota-regra">Estatísticas registradas por atleta e partida.</p>
+    {{else}}
+    <p class="vazio">Nenhuma partida cadastrada. <a href="/partidas/novo">Agende uma partida</a> para acompanhar as estatísticas.</p>
+    {{/if}}
+</section>

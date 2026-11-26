@@ -1,0 +1,35 @@
+<section class="pagina pagina-estreita">
+    <header class="pagina-topo">
+        <h1>{{titulo}}</h1>
+        <p>{{subtitulo}}</p>
+    </header>
+
+    {{#if erro}}<div class="alerta alerta-erro" role="alert">{{erro}}</div>{{/if}}
+
+    <form class="formulario" method="post" action="{{acao}}">
+        <div class="campos">
+            {{#each campos}}
+            <div class="campo {{#if largo}}campo-largo{{/if}}">
+                <label for="{{name}}">{{label}}{{#if required}} <span class="obrigatorio">Obrigatório</span>{{else}} <span class="opcional">Opcional</span>{{/if}}</label>
+                {{#if ehSelect}}
+                <select class="controle" id="{{name}}" name="{{name}}" {{#if required}}required{{/if}}>
+                    {{#each opcoes}}<option value="{{valor}}" {{#if selecionado}}selected{{/if}}>{{rotulo}}</option>{{/each}}
+                </select>
+                {{else}}
+                <input class="controle" id="{{name}}" name="{{name}}" type="{{type}}" value="{{valor}}"
+                    {{#if required}}required{{/if}}
+                    {{#if maxlength}}maxlength="{{maxlength}}"{{/if}}
+                    {{#if min}}min="{{min}}"{{/if}}
+                    {{#if max}}max="{{max}}"{{/if}}
+                    {{#if step}}step="{{step}}"{{/if}}
+                    {{#if placeholder}}placeholder="{{placeholder}}"{{/if}}>
+                {{/if}}
+            </div>
+            {{/each}}
+        </div>
+        <div class="formulario-acoes">
+            <button class="button" type="submit">Salvar registro</button>
+            <a class="link-action" href="{{voltar}}">Cancelar</a>
+        </div>
+    </form>
+</section>

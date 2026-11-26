@@ -1,0 +1,77 @@
+<section class="hero-section" aria-labelledby="home-title">
+    <div class="hero-content">
+        <p class="eyebrow">A emoção da temporada</p>
+        <h1 id="home-title">O campeonato acontece aqui.</h1>
+        <p class="hero-description">Acompanhe eventos, equipes, partidas e resultados em um só lugar.</p>
+        <a href="/partidas" class="button button-primary">Ver próximas partidas <span aria-hidden="true">→</span></a>
+    </div>
+
+    <section class="destaque-card" aria-labelledby="destaque-title">
+        <div class="destaque-header">
+            <h2 id="destaque-title">Jogo em destaque</h2>
+            {{#if destaque}}<span class="status status-agendada">Próximo jogo</span>{{/if}}
+        </div>
+        {{#if destaque}}
+        <div class="match-up">
+            <div class="team">
+                <span class="team-logo" aria-hidden="true">{{iniciais destaque.equipeCasa.nome}}</span>
+                <span>{{destaque.equipeCasa.nome}}</span>
+            </div>
+            <span class="vs" aria-label="contra">×</span>
+            <div class="team">
+                <span class="team-logo team-logo-alt" aria-hidden="true">{{iniciais destaque.equipeVisitante.nome}}</span>
+                <span>{{destaque.equipeVisitante.nome}}</span>
+            </div>
+        </div>
+        <div class="match-info">
+            <span>{{dataCurta destaque.data}} <span aria-hidden="true">·</span> {{hora destaque.hora}}</span>
+            <span>{{destaque.local}}</span>
+        </div>
+        {{else}}
+        <p class="destaque-vazio">Nenhuma partida agendada no momento.</p>
+        {{/if}}
+    </section>
+</section>
+
+<div class="content-grid">
+    <section class="agenda-section" aria-labelledby="agenda-title">
+        <div class="section-header">
+            <h2 id="agenda-title">Agenda de partidas</h2>
+            <a href="/partidas" class="link-action">Ver calendário <span aria-hidden="true">→</span></a>
+        </div>
+
+        {{#if partidas.length}}
+        <div class="lista-partidas">
+            {{#each partidas}}
+            <article class="partida-card">
+                <div class="partida-data"><strong>{{dataCurta data}}</strong><span>{{hora hora}}</span></div>
+                <div class="partida-times">
+                    <strong>{{equipeCasa.nome}} × {{equipeVisitante.nome}}</strong>
+                    <small>{{evento.tipo}} <span aria-hidden="true">·</span> {{local}}</small>
+                </div>
+                <span class="status status-{{slug status}}">{{status}}</span>
+            </article>
+            {{/each}}
+        </div>
+        {{else}}
+        <p class="vazio">Nenhuma partida agendada. <a href="/partidas/novo">Agende a primeira partida</a>.</p>
+        {{/if}}
+    </section>
+
+    <aside class="evento-sidebar" aria-labelledby="evento-title">
+        <div class="section-header">
+            <h2 id="evento-title">Evento em destaque</h2>
+            <a href="/eventos" class="link-action">Todos <span aria-hidden="true">→</span></a>
+        </div>
+        {{#if eventoDestaque}}
+        <article class="evento-banner-card" data-ano="{{ano eventoDestaque.data_inicio}}">
+            <p class="sub-evento">Próxima competição</p>
+            <h3>{{#if eventoDestaque.descricao}}{{eventoDestaque.descricao}}{{else}}{{eventoDestaque.tipo}}{{/if}}</h3>
+            <p class="evento-date">{{periodoExtenso eventoDestaque.data_inicio eventoDestaque.data_fim}}</p>
+            <p class="evento-location">{{eventoDestaque.local}}</p>
+        </article>
+        {{else}}
+        <p class="vazio">Nenhum evento em andamento. <a href="/eventos/novo">Cadastre um evento</a>.</p>
+        {{/if}}
+    </aside>
+</div>

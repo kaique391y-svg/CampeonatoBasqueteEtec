@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101f36">
+    <title>{{#if titulo}}{{titulo}} | {{/if}}Campeonato ETECAMP</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="top-bar">
+        <span>Temporada {{temporada}} <span aria-hidden="true">·</span> Basquetebol</span>
+        <span>Campo Limpo Paulista <span aria-hidden="true">·</span> SP</span>
+    </div>
+
+    <header class="main-header">
+        <a class="nav-brand" href="/" aria-label="Campeonato ETECAMP, início">
+            <span class="brand-logo" aria-hidden="true">EC</span>
+            <span class="brand-text">
+                <span class="brand-title">Campeonato</span>
+                <span class="brand-sub">ETECAMP <span aria-hidden="true">·</span> Esporte</span>
+            </span>
+        </a>
+
+        <nav class="nav-links" aria-label="Navegação principal">
+            <a href="/" {{#if nav.inicio}}class="active" aria-current="page"{{/if}}>Início</a>
+            <a href="/eventos" {{#if nav.eventos}}class="active" aria-current="page"{{/if}}>Eventos</a>
+            <a href="/equipes" {{#if nav.equipes}}class="active" aria-current="page"{{/if}}>Equipes</a>
+            <a href="/partidas" {{#if nav.partidas}}class="active" aria-current="page"{{/if}}>Partidas</a>
+            <a href="/atletas" {{#if nav.atletas}}class="active" aria-current="page"{{/if}}>Atletas</a>
+            <a href="/arbitros" {{#if nav.arbitros}}class="active" aria-current="page"{{/if}}>Árbitros</a>
+        </nav>
+
+        <a href="/partidas" class="header-action">Próximas partidas</a>
+    </header>
+
+    <main class="home-container">
+        {{{body}}}
+    </main>
+
+    <footer class="main-footer">
+        <a class="footer-brand" href="/"><strong>ETECAMP</strong> <span aria-hidden="true">·</span> Campeonato</a>
+        <nav class="footer-links" aria-label="Links do rodapé">
+            <a href="/eventos">Eventos</a>
+            <a href="/equipes">Equipes</a>
+            <a href="/atletas">Atletas</a>
+            <a href="/partidas">Partidas</a>
+            <a href="/arbitragem">Arbitragem</a>
+            <a href="/estatisticas">Estatísticas</a>
+        </nav>
+    </footer>
+</body>
+</html>

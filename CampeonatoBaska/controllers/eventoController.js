@@ -1,0 +1,69 @@
+const { Op } = require('sequelize');
+const { Evento, Equipe, Partida } = require('../models');
+const { dataCurta, periodo } = require('../helpers/handlebars');
+const { filtrar, limparCampos, renderFormulario, mensagemErroBanco } = require('../helpers/form');
+
+// Campos do formulário "Novo evento"
+const CAMPOS = [
+    { name: 'descricao', label: 'Nome do evento', type: 'text', required: true, largo: true, maxlength: '255', placeholder: 'Ex.: Taça ETECAMP 2026' },
+    { name: 'tipo', label: 'Tipo', type: 'select', required: true, vazio: 'Selecione o tipo', opcoes: ['Campeonato', 'Torneio', 'Circuito', 'Amistoso'] },
+    { name: 'status', label: 'Situação', type: 'select', padrao: 'Planejado', opcoes: ['Planejado', 'Inscrições', 'Em andamento', 'Encerrado'] },
+    { name: 'data_inicio', label: 'Data de início', type: 'date', required: true },
+    { name: 'data_fim', label: 'Data de término', type: 'date', required: true },
+    { name: 'local', label: 'Local', type: 'text', largo: true, maxlength: '150', placeholder: 'Ex.: Ginásio ETECAMP · Campo Limpo Paulista' }
+];
+
+const formulario = (extra = {}) => ({
+    titulo: 'Novo evento',
+    subtitulo: 'Cadastre uma competição no calendário do campeonato.',
+    acao: '/eventos',
+    voltar: '/eventos',
+    definicao: CAMPOS,
+    ...extra
+});
+
+const EventoController = {
+    index: async (req, res) => {
+        const q = req.query.q || '';
+        const [todos, eventosAtivos, equipesInscritas, partidasAgendadas] = await Promise.all([
+            Evento.findAll({ order: [['data_inicio', 'ASC']], raw: true }),
+            Evento.count({ where: { status: { [Op.ne]: 'Encerrado' } } }),
+            Equipe.count({ where: { status_inscricao: 'Inscrita' } }),
+            Partida.count({ where: { status: 'Agendada' } })
+        ]);
+
+        const eventos = filtrar(todos, q, (e) =>
+            [e.descricao, e.tipo, e.local, e.status, dataCurta(e.data_inicio), periodo(e.data_inicio, e.data_fim)].join(' ')
+        );
+
+        res.render('eventos', {
+            titulo: 'Eventos',
+            eventos,
+            q,
+            ok: req.query.ok,
+            totais: { eventosAtivos, equipesInscritas, partidasAgendadas }
+        });
+    },
+
+    novo: (req, res) => renderFormulario(res, formulario()),
+
+    criar: async (req, res) => {
+        const dados = limparCampos(req.body, CAMPOS);
+
+        let erro = null;
+        if (dados.data_inicio && dados.data_fim && dados.data_fim < dados.data_inicio) {
+            erro = 'A data de término não pode ser anterior à data de início.';
+        } else {
+            try {
+                await Evento.create(dados);
+                return res.redirect('/eventos?ok=1');
+            } catch (error) {
+                erro = mensagemErroBanco(error);
+                if (!erro) throw error;
+            }
+        }
+        renderFormulario(res, formulario({ valores: dados, erro, status: 400 }));
+    }
+};
+
+module.exports = EventoController;

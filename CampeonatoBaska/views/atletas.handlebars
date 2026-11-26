@@ -1,0 +1,35 @@
+<section class="pagina">
+    <header class="pagina-topo">
+        <h1>Atletas</h1>
+        <p>Elenco inscrito por equipe e categoria</p>
+    </header>
+
+    {{> barra acao="/atletas" placeholder="Buscar atleta ou equipe…" novo="/atletas/novo" q=q ok=ok}}
+
+    {{#if atletas.length}}
+    <div class="tabela-card">
+        <table class="tabela">
+            <thead>
+                <tr>
+                    <th scope="col">Atleta</th>
+                    <th scope="col">Equipe</th>
+                    <th scope="col">Posição</th>
+                    <th scope="col">Inscrição</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{#each atletas}}
+                <tr>
+                    <td><span class="camisa">{{camisa numero_camisa}}</span> <span aria-hidden="true">·</span> <strong>{{nome}}</strong></td>
+                    <td>{{#if equipe.nome}}{{equipe.nome}}{{else}}—{{/if}}</td>
+                    <td>{{#if posicao}}{{posicao}}{{else}}—{{/if}}</td>
+                    <td><span class="status status-{{slug status_inscricao}}">{{status_inscricao}}</span></td>
+                </tr>
+                {{/each}}
+            </tbody>
+        </table>
+    </div>
+    {{else}}
+    <p class="vazio">{{#if q}}Nenhum atleta encontrado para “{{q}}”.{{else}}Nenhum atleta cadastrado ainda.{{/if}}</p>
+    {{/if}}
+</section>

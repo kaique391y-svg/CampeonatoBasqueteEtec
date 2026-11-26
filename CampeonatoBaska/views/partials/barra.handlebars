@@ -1,0 +1,10 @@
+{{#if ok}}
+<div class="alerta alerta-ok" role="status">Registro salvo com sucesso.</div>
+{{/if}}
+<div class="barra">
+    <form class="busca" method="get" action="{{acao}}" role="search">
+        <label class="sr-only" for="busca-q">{{placeholder}}</label>
+        <input class="controle" id="busca-q" type="search" name="q" value="{{q}}" placeholder="{{placeholder}}">
+    </form>
+    <a class="button" href="{{novo}}">+ Novo registro</a>
+</div>

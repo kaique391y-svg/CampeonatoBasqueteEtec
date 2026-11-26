@@ -1,0 +1,35 @@
+<section class="pagina">
+    <header class="pagina-topo">
+        <h1>Árbitros</h1>
+        <p>Cadastro e disponibilidade da equipe de arbitragem</p>
+    </header>
+
+    {{> barra acao="/arbitros" placeholder="Buscar árbitro…" novo="/arbitros/novo" q=q ok=ok}}
+
+    {{#if arbitros.length}}
+    <div class="tabela-card">
+        <table class="tabela">
+            <thead>
+                <tr>
+                    <th scope="col">Nome</th>
+                    <th scope="col">Nível</th>
+                    <th scope="col">Categoria</th>
+                    <th scope="col">Situação</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{#each arbitros}}
+                <tr>
+                    <td><strong>{{nome}}</strong></td>
+                    <td>{{#if nivel}}{{nivel}}{{else}}—{{/if}}</td>
+                    <td>{{#if categoria}}{{categoria}}{{else}}—{{/if}}</td>
+                    <td><span class="status status-{{slug status}}">{{status}}</span></td>
+                </tr>
+                {{/each}}
+            </tbody>
+        </table>
+    </div>
+    {{else}}
+    <p class="vazio">{{#if q}}Nenhum árbitro encontrado para “{{q}}”.{{else}}Nenhum árbitro cadastrado ainda.{{/if}}</p>
+    {{/if}}
+</section>

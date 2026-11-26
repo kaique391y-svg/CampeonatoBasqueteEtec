@@ -1,0 +1,41 @@
+<section class="pagina">
+    <header class="pagina-topo">
+        <h1>Partidas</h1>
+        <p>Agenda, locais, placares e situação dos jogos</p>
+    </header>
+
+    {{> barra acao="/partidas" placeholder="Filtrar por evento, equipe ou data…" novo="/partidas/novo" q=q ok=ok}}
+
+    {{#if partidas.length}}
+    <div class="tabela-card">
+        <table class="tabela">
+            <thead>
+                <tr>
+                    <th scope="col">Data e hora</th>
+                    <th scope="col">Confronto / placar</th>
+                    <th scope="col">Local</th>
+                    <th scope="col">Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{#each partidas}}
+                <tr>
+                    <td class="col-data">{{dataCurta data}} <span aria-hidden="true">·</span> {{hora hora}}</td>
+                    <td>
+                        {{#if mostrarPlacar}}
+                        {{equipeCasa.nome}} <strong class="placar">{{placar_casa}} – {{placar_visitante}}</strong> {{equipeVisitante.nome}}
+                        {{else}}
+                        {{equipeCasa.nome}} <span class="vs-inline">×</span> {{equipeVisitante.nome}}
+                        {{/if}}
+                    </td>
+                    <td>{{#if local}}{{local}}{{else}}—{{/if}}</td>
+                    <td><span class="status status-{{slug status}}">{{status}}</span></td>
+                </tr>
+                {{/each}}
+            </tbody>
+        </table>
+    </div>
+    {{else}}
+    <p class="vazio">{{#if q}}Nenhuma partida encontrada para “{{q}}”.{{else}}Nenhuma partida cadastrada ainda.{{/if}}</p>
+    {{/if}}
+</section>

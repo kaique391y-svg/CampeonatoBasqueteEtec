@@ -1,0 +1,25 @@
+<section class="pagina">
+    <header class="pagina-topo">
+        <h1>Equipes</h1>
+        <p>Equipes participantes e situação das inscrições</p>
+    </header>
+
+    {{> barra acao="/equipes" placeholder="Buscar equipe…" novo="/equipes/novo" q=q ok=ok}}
+
+    {{#if equipes.length}}
+    <div class="equipes-grid">
+        {{#each equipes}}
+        <article class="equipe-card">
+            <span class="team-logo equipe-escudo" aria-hidden="true">{{#if escudo}}<img src="{{escudo}}" alt="">{{else}}{{iniciais nome}}{{/if}}</span>
+            <div class="equipe-info">
+                <h2>{{nome}}</h2>
+                <p>{{cidade}}{{#if categoria}} <span aria-hidden="true">·</span> {{categoria}}{{/if}}</p>
+                <span class="status status-{{slug status_inscricao}}">{{status_inscricao}}</span>
+            </div>
+        </article>
+        {{/each}}
+    </div>
+    {{else}}
+    <p class="vazio">{{#if q}}Nenhuma equipe encontrada para “{{q}}”.{{else}}Nenhuma equipe cadastrada ainda.{{/if}}</p>
+    {{/if}}
+</section>

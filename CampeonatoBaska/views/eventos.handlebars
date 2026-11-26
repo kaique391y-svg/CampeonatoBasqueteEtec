@@ -1,0 +1,29 @@
+<section class="pagina">
+    <header class="pagina-topo">
+        <h1>Eventos</h1>
+        <p>Competições cadastradas e calendário do campeonato</p>
+    </header>
+
+    {{> barra acao="/eventos" placeholder="Buscar evento…" novo="/eventos/novo" q=q ok=ok}}
+
+    <div class="resumo">
+        <div class="resumo-item"><strong>{{pad2 totais.eventosAtivos}}</strong><span>eventos ativos</span></div>
+        <div class="resumo-item"><strong>{{pad2 totais.equipesInscritas}}</strong><span>equipes inscritas</span></div>
+        <div class="resumo-item"><strong>{{pad2 totais.partidasAgendadas}}</strong><span>partidas agendadas</span></div>
+    </div>
+
+    {{#if eventos.length}}
+    <div class="eventos-grid">
+        {{#each eventos}}
+        <article class="evento-card evento-{{slug status}}">
+            <h2>{{#if descricao}}{{descricao}}{{else}}{{tipo}}{{/if}}</h2>
+            <p class="evento-periodo">{{periodo data_inicio data_fim}}</p>
+            <p class="evento-local">{{local}}</p>
+            <span class="status status-{{slug status}}">{{status}}</span>
+        </article>
+        {{/each}}
+    </div>
+    {{else}}
+    <p class="vazio">{{#if q}}Nenhum evento encontrado para “{{q}}”.{{else}}Nenhum evento cadastrado ainda.{{/if}}</p>
+    {{/if}}
+</section>

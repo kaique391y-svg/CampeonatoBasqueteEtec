@@ -1,0 +1,20 @@
+CAMPEONATO ETECAMP - COMO RODAR
+
+1) Instalar as dependências (uma vez):
+   npm install
+
+2) Criar o banco (MySQL ligado em localhost:3306, usuário root sem senha):
+   mysql -u root -p < database/campeonato.sql
+   mysql -u root -p < database/seed.sql      (dados de exemplo, rode uma vez)
+
+   Se o seu MySQL tiver senha ou outro usuário, defina antes de iniciar:
+   DB_USER, DB_PASS, DB_HOST, DB_PORT, DB_NAME
+
+3) Iniciar:
+   npm run dev     (reinicia sozinho ao salvar, usa o nodemon)
+   npm start       (sem nodemon)
+
+   Abra http://localhost:3000
+
+Telas: / (início), /eventos, /equipes, /partidas, /atletas, /arbitros, /arbitragem, /estatisticas
+Cada lista tem busca e o botão "+ Novo registro" (formulário em /<tela>/novo).
