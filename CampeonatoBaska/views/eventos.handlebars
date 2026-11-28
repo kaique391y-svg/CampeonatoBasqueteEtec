@@ -20,6 +20,7 @@
             <p class="evento-periodo">{{periodo data_inicio data_fim}}</p>
             <p class="evento-local">{{local}}</p>
             <span class="status status-{{slug status}}">{{status}}</span>
+            {{#if @root.usuario.admin}}<div class="em-linha"><a class="button button-pequeno" href="/eventos/{{id_evento}}/editar">Editar</a><form method="post" action="/eventos/{{id_evento}}/excluir" onsubmit="return confirm('Excluir o evento e TODAS as partidas dele (com estatísticas e arbitragem)?')"><button class="button button-pequeno button-perigo" type="submit">Excluir</button></form></div>{{/if}}
         </article>
         {{/each}}
     </div>

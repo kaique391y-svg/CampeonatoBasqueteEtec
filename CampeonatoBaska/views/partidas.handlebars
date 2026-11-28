@@ -15,6 +15,7 @@
                     <th scope="col">Confronto / placar</th>
                     <th scope="col">Local</th>
                     <th scope="col">Status</th>
+                    {{#if @root.usuario.admin}}<th scope="col">Ações</th>{{/if}}
                 </tr>
             </thead>
             <tbody>
@@ -30,6 +31,7 @@
                     </td>
                     <td>{{#if local}}{{local}}{{else}}—{{/if}}</td>
                     <td><span class="status status-{{slug status}}">{{status}}</span></td>
+                    {{#if @root.usuario.admin}}<td class="em-linha"><a class="button button-pequeno" href="/partidas/{{id_partida}}/editar">Editar</a><form method="post" action="/partidas/{{id_partida}}/excluir" onsubmit="return confirm('Excluir a partida, suas estatísticas e a arbitragem?')"><button class="button button-pequeno button-perigo" type="submit">Excluir</button></form></td>{{/if}}
                 </tr>
                 {{/each}}
             </tbody>

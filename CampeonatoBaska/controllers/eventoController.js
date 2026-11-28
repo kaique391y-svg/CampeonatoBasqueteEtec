@@ -1,5 +1,6 @@
 const { Op } = require('sequelize');
-const { Evento, Equipe, Partida } = require('../models');
+const { Evento, Equipe, Partida, EstatisticaPartida, Arbitragem, sequelize } = require('../models');
+const adicionarCrud = require('./crudHelpers');
 const { dataCurta, periodo } = require('../helpers/handlebars');
 const { filtrar, limparCampos, renderFormulario, mensagemErroBanco } = require('../helpers/form');
 
@@ -65,5 +66,19 @@ const EventoController = {
         renderFormulario(res, formulario({ valores: dados, erro, status: 400 }));
     }
 };
+
+adicionarCrud(EventoController, {
+    Model: Evento, campos: CAMPOS, caminho: 'eventos', nome: 'Evento', validar: (d) => d.data_inicio && d.data_fim && d.data_fim < d.data_inicio ? 'A data de término não pode ser anterior à data de início.' : null,
+    remover: async (evento) => sequelize.transaction(async (transaction) => {
+        const partidas = await Partida.findAll({ where: { evento_id: evento.id_evento }, attributes: ['id_partida'], raw: true, transaction });
+        const ids = partidas.map((p) => p.id_partida);
+        if (ids.length) {
+            await EstatisticaPartida.destroy({ where: { partida_id: ids }, transaction });
+            await Arbitragem.destroy({ where: { partida_id: ids }, transaction });
+        }
+        await Partida.destroy({ where: { evento_id: evento.id_evento }, transaction });
+        await Evento.destroy({ where: { id_evento: evento.id_evento }, transaction });
+    })
+});
 
 module.exports = EventoController;

@@ -15,6 +15,7 @@
                     <th scope="col">Equipe</th>
                     <th scope="col">Posição</th>
                     <th scope="col">Inscrição</th>
+                    {{#if @root.usuario.admin}}<th scope="col">Ações</th>{{/if}}
                 </tr>
             </thead>
             <tbody>
@@ -24,6 +25,7 @@
                     <td>{{#if equipe.nome}}{{equipe.nome}}{{else}}—{{/if}}</td>
                     <td>{{#if posicao}}{{posicao}}{{else}}—{{/if}}</td>
                     <td><span class="status status-{{slug status_inscricao}}">{{status_inscricao}}</span></td>
+                    {{#if @root.usuario.admin}}<td class="em-linha"><a class="button button-pequeno" href="/atletas/{{id_atleta}}/editar">Editar</a><form method="post" action="/atletas/{{id_atleta}}/excluir" onsubmit="return confirm('Excluir o atleta e as estatísticas dele?')"><button class="button button-pequeno button-perigo" type="submit">Excluir</button></form></td>{{/if}}
                 </tr>
                 {{/each}}
             </tbody>

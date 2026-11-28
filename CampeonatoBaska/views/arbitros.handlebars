@@ -15,6 +15,7 @@
                     <th scope="col">Nível</th>
                     <th scope="col">Categoria</th>
                     <th scope="col">Situação</th>
+                    {{#if @root.usuario.admin}}<th scope="col">Ações</th>{{/if}}
                 </tr>
             </thead>
             <tbody>
@@ -24,6 +25,7 @@
                     <td>{{#if nivel}}{{nivel}}{{else}}—{{/if}}</td>
                     <td>{{#if categoria}}{{categoria}}{{else}}—{{/if}}</td>
                     <td><span class="status status-{{slug status}}">{{status}}</span></td>
+                    {{#if @root.usuario.admin}}<td class="em-linha"><a class="button button-pequeno" href="/arbitros/{{id_arbitro}}/editar">Editar</a><form method="post" action="/arbitros/{{id_arbitro}}/excluir" onsubmit="return confirm('Excluir o árbitro? Arbitragens em que ele é principal serão removidas.')"><button class="button button-pequeno button-perigo" type="submit">Excluir</button></form></td>{{/if}}
                 </tr>
                 {{/each}}
             </tbody>

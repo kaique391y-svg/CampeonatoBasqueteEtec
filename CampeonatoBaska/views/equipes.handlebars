@@ -15,6 +15,7 @@
                 <h2>{{nome}}</h2>
                 <p>{{cidade}}{{#if categoria}} <span aria-hidden="true">·</span> {{categoria}}{{/if}}</p>
                 <span class="status status-{{slug status_inscricao}}">{{status_inscricao}}</span>
+                {{#if @root.usuario.admin}}<div class="em-linha"><a class="button button-pequeno" href="/equipes/{{id_equipe}}/editar">Editar</a><form method="post" action="/equipes/{{id_equipe}}/excluir" onsubmit="return confirm('Excluir a equipe e todas as partidas dela? Os atletas ficam sem equipe.')"><button class="button button-pequeno button-perigo" type="submit">Excluir</button></form></div>{{/if}}
             </div>
         </article>
         {{/each}}

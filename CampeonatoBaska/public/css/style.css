@@ -255,6 +255,16 @@ a { color: inherit; }
 button.button { font-family: inherit; cursor: pointer; }
 .button.button-secundario { border: 1px solid #b9cfee; background: var(--white); color: var(--blue); }
 .button.button-secundario:hover { background: #eef4fc; }
+.button-pequeno { min-height: 30px; padding: 0 10px; font-size: 10px; }
+.button-perigo { background: var(--red); color: var(--white); }
+.em-linha { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; }
+.header-conta { display: flex; align-items: center; gap: 10px; color: var(--ink); font-size: 11px; }
+.header-conta a { color: var(--blue); font-weight: 700; text-decoration: none; }
+.header-conta form { margin: 0; }
+.admin-resumo { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+.admin-links { display: flex; flex-wrap: wrap; gap: 12px; }
+.campo-numero { width: 70px; min-height: 32px; padding-inline: 5px; }
+.limpeza-lista { display: grid; gap: 8px; margin-top: 20px; }
 
 .pagina { width: 100%; max-width: 1440px; margin: 0 auto; padding: 34px clamp(18px, 5.5vw, 88px) 56px; }
 .pagina.pagina-estreita { max-width: 960px; }
@@ -376,4 +386,108 @@ button.button { font-family: inherit; cursor: pointer; }
     .pagina { padding-top: 26px; }
     .pagina-topo h1 { font-size: 24px; }
     .formulario { padding: 18px; }
+}
+
+/* Refinamento visual: mais espaço, contraste e cartões com profundidade leve. */
+:root {
+    --navy: #12233d;
+    --navy-deep: #0b1729;
+    --ink: #17263b;
+    --muted: #66758a;
+    --paper: #f3f6fa;
+    --line: #e1e7ef;
+    --blue: #245aa6;
+    --red: #d83c46;
+    --green: #25734d;
+}
+
+body { background: var(--paper); }
+.top-bar { min-height: 31px; padding-block: 7px; background: #091526; color: #bdc9d8; font-size: 10px; letter-spacing: .1em; }
+.main-header { min-height: 82px; position: relative; gap: 20px; background: linear-gradient(112deg, #12233d 0%, #172b49 100%); border-bottom: 3px solid var(--red); box-shadow: 0 5px 18px rgba(11, 23, 41, .12); }
+.brand-logo { border-radius: 10px; box-shadow: 0 5px 13px rgba(216, 60, 70, .25); }
+.brand-title { font-size: 17px; letter-spacing: .045em; }
+.nav-links { gap: 5px; }
+.nav-links a { padding: 10px 11px; border-radius: 7px; color: #cbd6e5; font-size: 12px; transition: background-color .18s ease, color .18s ease; }
+.nav-links a:hover, .nav-links a:focus-visible { background: rgba(255,255,255,.09); color: #fff; }
+.nav-links a.active { background: rgba(255,255,255,.12); color: #fff; }
+.header-conta { color: #e3eaf3; }
+.header-conta .button, .button, .header-action { min-height: 39px; padding-inline: 16px; border-radius: 7px; box-shadow: 0 4px 11px rgba(16, 31, 54, .1); transition: transform .16s ease, background-color .16s ease, box-shadow .16s ease; }
+.button:hover, .header-action:hover { transform: translateY(-1px); box-shadow: 0 7px 15px rgba(16, 31, 54, .16); }
+.button-perigo:hover { background: #b72d37; }
+.button.button-secundario { box-shadow: none; }
+.home-container { background: var(--paper); }
+.hero-section { background: radial-gradient(ellipse at 85% 45%, rgba(76, 130, 200, .33), transparent 35%), linear-gradient(120deg, #10213a 0%, #18375e 100%); }
+.destaque-card { border: 1px solid rgba(255,255,255,.7); border-radius: 12px; box-shadow: 0 18px 42px rgba(3, 14, 28, .25); }
+.team-logo { border-radius: 14px; }
+.team-logo-alt { border-radius: 14px; }
+.main-footer { background: #0b1729; }
+.pagina { max-width: 1360px; padding-top: 38px; padding-bottom: 60px; }
+.pagina-topo { margin-bottom: 4px; }
+.pagina-topo h1 { color: #14243a; font-size: clamp(25px, 2.5vw, 32px); letter-spacing: -.035em; }
+.pagina-topo p { color: #758399; font-size: 13px; line-height: 1.55; }
+.barra { margin-top: 24px; }
+.controle { min-height: 43px; border-color: #d7dfe9; border-radius: 7px; background-color: #fff; box-shadow: 0 1px 2px rgba(13, 31, 53, .03); transition: border-color .16s ease, box-shadow .16s ease; }
+.controle:focus-visible { border-color: #5283c5; outline: 0; box-shadow: 0 0 0 4px rgba(36, 90, 166, .12); }
+.alerta { padding: 14px 16px; border-radius: 8px; box-shadow: 0 3px 12px rgba(21, 38, 60, .04); }
+.alerta-ok { border-color: #c9e4d5; background: #edf8f1; color: #1b6440; }
+.alerta-erro { border-color: #f0c9cc; background: #fff0f1; color: #922d35; }
+.vazio { padding: 40px 20px; border-color: #cfd9e6; border-radius: 10px; background: rgba(255,255,255,.86); line-height: 1.6; }
+.resumo { gap: 15px; }
+.resumo-item { min-height: 90px; padding: 18px 20px; flex-direction: column; justify-content: center; gap: 4px; border-color: #e4e9f0; border-radius: 10px; box-shadow: 0 4px 15px rgba(25, 43, 66, .035); }
+.resumo-item strong { color: #1e4f8d; font-size: 29px; }
+.resumo-item span { color: #748196; font-size: 11px; }
+.eventos-grid, .equipes-grid { gap: 18px; }
+.evento-card { min-height: 205px; padding: 21px; gap: 10px; border: 1px solid #e0e6ee; border-top: 4px solid var(--blue); border-radius: 10px; box-shadow: 0 5px 17px rgba(21, 39, 64, .045); transition: transform .18s ease, box-shadow .18s ease; }
+.evento-card:hover, .equipe-card:hover { transform: translateY(-2px); box-shadow: 0 11px 24px rgba(21, 39, 64, .09); }
+.evento-card h2 { font-size: 14px; line-height: 1.4; }
+.evento-card .status { margin-top: auto; align-self: flex-start; }
+.evento-inscricoes { border-top-color: #258458; }
+.evento-planejado { border-top-color: #d08b32; }
+.evento-encerrado { border-top-color: #8492a4; }
+.equipe-card { min-height: 116px; padding: 20px; border-color: #e0e6ee; border-radius: 10px; box-shadow: 0 4px 15px rgba(21, 39, 64, .04); transition: transform .18s ease, box-shadow .18s ease; }
+.team-logo.equipe-escudo { border-radius: 16px; }
+.equipe-info h2 { color: #182a42; font-size: 16px; }
+.tabela-card { border-color: #e0e6ee; border-radius: 10px; box-shadow: 0 5px 18px rgba(21, 39, 64, .045); }
+.tabela { font-size: 12px; }
+.tabela th { padding: 14px 17px; background: #f4f7fb; color: #64748a; border-bottom-color: #e3e9f0; font-size: 9px; letter-spacing: .11em; }
+.tabela td { padding: 15px 17px; border-bottom-color: #edf1f5; }
+.tabela tbody tr { transition: background-color .14s ease; }
+.tabela tbody tr:hover { background: #f8fafd; }
+.tabela td strong { color: #1a2b42; }
+.status { padding: 6px 10px; border-radius: 999px; font-size: 9px; letter-spacing: .025em; }
+.formulario { margin-top: 23px; padding: clamp(20px, 3vw, 30px); border-color: #e0e6ee; border-radius: 11px; box-shadow: 0 6px 22px rgba(21, 39, 64, .045); }
+.campo label { color: #304158; font-size: 11px; }
+.formulario-acoes { gap: 13px; }
+.formulario-acoes .button { min-width: 145px; }
+.partida-selecionada, .jogo-card { padding: 21px; border-color: #e0e6ee; border-radius: 10px; box-shadow: 0 5px 18px rgba(21, 39, 64, .04); }
+.papel { border-color: #e0e6ee; border-radius: 9px; box-shadow: 0 4px 13px rgba(21, 39, 64, .035); }
+.nota-regra { border: 1px solid #d8e4f3; border-radius: 8px; background: #edf4fc; line-height: 1.6; }
+.pagina-erro .erro-codigo { color: #cf3943; }
+.header-conta .button { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2); color: white; }
+.header-conta .button:hover { background: rgba(255,255,255,.17); }
+.admin-links { margin-top: 22px; }
+.admin-links .button-perigo { background: #b9323c; }
+.limpeza-lista { display: none; }
+
+@media (max-width: 1060px) {
+    .main-header { gap: 14px; }
+    .nav-links { gap: 3px; }
+    .nav-links a { padding: 8px 9px; }
+}
+@media (max-width: 760px) {
+    .main-header { padding-block: 14px; }
+    .nav-links { gap: 4px; }
+    .nav-links a { font-size: 11px; }
+    .hero-section { padding-block: 34px; }
+}
+@media (max-width: 480px) {
+    .top-bar { font-size: 8px; }
+    .main-header { align-items: flex-start; }
+    .nav-links { padding-top: 8px; }
+    .nav-links a { padding: 8px; }
+    .header-conta { margin-left: auto; }
+    .pagina { padding-top: 27px; }
+    .resumo-item { min-height: 76px; }
+    .formulario-acoes { align-items: stretch; flex-direction: column; }
+    .formulario-acoes .button { width: 100%; }
 }

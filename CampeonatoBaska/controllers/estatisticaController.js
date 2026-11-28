@@ -1,4 +1,11 @@
 const { Partida, Equipe, Atleta, EstatisticaPartida } = require('../models');
+const { mensagemErroBanco } = require('../helpers/form');
+
+async function validarAtletaNaPartida(partidaId, atletaId) {
+    const partida = await Partida.findByPk(partidaId);
+    const atleta = await Atleta.findByPk(atletaId);
+    return partida && atleta && [partida.equipe_casa_id, partida.equipe_visitante_id].map(Number).includes(Number(atleta.equipe_id));
+}
 
 const EstatisticaController = {
     index: async (req, res) => {
@@ -31,13 +38,38 @@ const EstatisticaController = {
             });
         }
 
+        const atletas = partida ? await Atleta.findAll({ where: { equipe_id: [partida.equipe_casa_id, partida.equipe_visitante_id] }, order: [['nome', 'ASC']], raw: true }) : [];
         res.render('estatisticas', {
             titulo: 'Estatísticas',
             partida,
             partidas: partidas.map((p) => ({ ...p, selecionada: Boolean(partida) && p.id_partida === partida.id_partida })),
             mostrarPlacar: Boolean(partida) && ['Finalizada', 'Em andamento'].includes(partida.status),
-            estatisticas
+            estatisticas,
+            atletas,
+            ok: req.query.ok,
+            erro: req.query.erro
         });
+    },
+    async criar(req, res) {
+        const d = { partida_id: Number(req.body.partida_id), atleta_id: Number(req.body.atleta_id), pontos: Number(req.body.pontos || 0), rebotes: Number(req.body.rebotes || 0), assistencias: Number(req.body.assistencias || 0), faltas: Number(req.body.faltas || 0), minutos_jogados: req.body.minutos_jogados || null, turnovers: Number(req.body.turnovers || 0) };
+        if (!await validarAtletaNaPartida(d.partida_id, d.atleta_id)) return res.status(400).redirect(`/estatisticas?partida=${d.partida_id}&erro=atleta`);
+        try { await EstatisticaPartida.create(d); res.redirect(`/estatisticas?partida=${d.partida_id}&ok=1`); }
+        catch (e) { if (e.name === 'SequelizeUniqueConstraintError') return res.redirect(`/estatisticas?partida=${d.partida_id}&erro=duplicada`); const msg = mensagemErroBanco(e); if (!msg) throw e; res.redirect(`/estatisticas?partida=${d.partida_id}&erro=validacao`); }
+    },
+    async atualizar(req, res) {
+        const registro = await EstatisticaPartida.findByPk(req.params.id);
+        if (!registro) return res.status(404).render('erro', { titulo: 'Estatística não encontrada', codigo: 404, mensagem: 'O registro solicitado não existe.' });
+        const d = { partida_id: Number(req.body.partida_id || registro.partida_id), atleta_id: Number(req.body.atleta_id || registro.atleta_id), pontos: Number(req.body.pontos || 0), rebotes: Number(req.body.rebotes || 0), assistencias: Number(req.body.assistencias || 0), faltas: Number(req.body.faltas || 0), minutos_jogados: req.body.minutos_jogados || null, turnovers: Number(req.body.turnovers || 0) };
+        if (!await validarAtletaNaPartida(d.partida_id, d.atleta_id)) return res.status(400).redirect(`/estatisticas?partida=${registro.partida_id}&erro=atleta`);
+        try { await EstatisticaPartida.update(d, { where: { id_estatistica: registro.id_estatistica } }); res.redirect(`/estatisticas?partida=${d.partida_id}&ok=atualizado`); }
+        catch (e) { if (e.name === 'SequelizeUniqueConstraintError') return res.redirect(`/estatisticas?partida=${d.partida_id}&erro=duplicada`); throw e; }
+    },
+    async excluir(req, res) {
+        const registro = await EstatisticaPartida.findByPk(req.params.id);
+        if (!registro) return res.status(404).render('erro', { titulo: 'Estatística não encontrada', codigo: 404, mensagem: 'O registro solicitado não existe.' });
+        const partidaId = registro.partida_id;
+        await EstatisticaPartida.destroy({ where: { id_estatistica: registro.id_estatistica } });
+        res.redirect(`/estatisticas?partida=${partidaId}&ok=excluido`);
     }
 };
 

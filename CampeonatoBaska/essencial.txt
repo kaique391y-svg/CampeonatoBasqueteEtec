@@ -1,20 +1,81 @@
-CAMPEONATO ETECAMP - COMO RODAR
+CAMPEONATO ETECAMP — COMO INSTALAR E RODAR NO WINDOWS
 
-1) Instalar as dependências (uma vez):
-   npm install
+O projeto usa MySQL para guardar os dados do campeonato. As contas de acesso são apenas de demonstração e ficam na memória do servidor Node; nenhum usuário ou senha é gravado no MySQL.
 
-2) Criar o banco (MySQL ligado em localhost:3306, usuário root sem senha):
-   mysql -u root -p < database/campeonato.sql
-   mysql -u root -p < database/seed.sql      (dados de exemplo, rode uma vez)
+CONTAS DE DEMONSTRAÇÃO
+Admin:   admin@etecamp.com  | senha: admin123
+Usuário: usuario@etecamp.com | senha: 123456
+Novas contas criadas em /cadastro sempre começam como usuário comum.
+Quando o servidor Node for reiniciado, contas novas e mudanças de perfil são apagadas. As duas contas acima voltam ao estado inicial.
 
-   Se o seu MySQL tiver senha ou outro usuário, defina antes de iniciar:
-   DB_USER, DB_PASS, DB_HOST, DB_PORT, DB_NAME
+1. ABRIR O XAMPP
+- Abra o XAMPP Control Panel.
+- Clique em Start na linha MySQL e espere aparecer como iniciado.
+- O Apache não é necessário para rodar o site. Ele só é necessário para abrir o phpMyAdmin.
 
-3) Iniciar:
-   npm run dev     (reinicia sozinho ao salvar, usa o nodemon)
-   npm start       (sem nodemon)
+2. ABRIR O PROMPT DE COMANDO NA PASTA DO PROJETO
+Se você extraiu CampeonatoBaska dentro de Downloads, use:
 
-   Abra http://localhost:3000
+  cd /d "C:\Users\kaiqu\Downloads\CampeonatoBaska"
 
-Telas: / (início), /eventos, /equipes, /partidas, /atletas, /arbitros, /arbitragem, /estatisticas
-Cada lista tem busca e o botão "+ Novo registro" (formulário em /<tela>/novo).
+Se extraiu em outro lugar, troque o caminho pelo local da pasta CampeonatoBaska.
+
+3. CRIAR AS TABELAS DO CAMPEONATO
+Execute este comando uma vez para importar a estrutura:
+
+  C:\xampp\mysql\bin\mysql.exe -u root < database\campeonato.sql
+
+Esse arquivo cria o banco campeonato_db e as tabelas do campeonato. Se o XAMPP estiver instalado em outro local, ajuste o caminho C:\xampp\mysql\bin\mysql.exe.
+
+4. INSERIR OS DADOS DE EXEMPLO
+Execute uma vez, depois da estrutura:
+
+  C:\xampp\mysql\bin\mysql.exe -u root < database\seed.sql
+
+Não rode o seed.sql novamente no mesmo banco, pois ele pode inserir dados de exemplo duplicados.
+
+Se o usuário root do MySQL tiver senha, acrescente -p depois de -u root nos dois comandos. Exemplo:
+
+  C:\xampp\mysql\bin\mysql.exe -u root -p < database\campeonato.sql
+
+O Prompt pedirá a senha do MySQL.
+
+5. INSTALAR AS DEPENDÊNCIAS DO SITE
+Na mesma janela do Prompt, já dentro da pasta do projeto, execute:
+
+  npm install
+
+Faça isso uma vez. É necessário ter o Node.js instalado.
+
+6. INICIAR O SITE
+Para iniciar em modo de desenvolvimento:
+
+  npm run dev
+
+Deixe essa janela aberta enquanto usa o site. Para parar o servidor, pressione Ctrl+C.
+
+Também é possível iniciar sem reinicialização automática:
+
+  npm start
+
+7. ABRIR NO NAVEGADOR
+Acesse:
+
+  http://localhost:3000
+
+ROTAS PRINCIPAIS
+Início:         http://localhost:3000/
+Login:          http://localhost:3000/login
+Criar conta:    http://localhost:3000/cadastro
+Eventos:        http://localhost:3000/eventos
+Equipes:        http://localhost:3000/equipes
+Partidas:       http://localhost:3000/partidas
+Atletas:        http://localhost:3000/atletas
+Árbitros:       http://localhost:3000/arbitros
+Arbitragem:     http://localhost:3000/arbitragem
+Estatísticas:   http://localhost:3000/estatisticas
+Administração:  http://localhost:3000/admin
+
+CONFIGURAÇÃO OPCIONAL
+Por padrão, o projeto usa banco campeonato_db, usuário root, senha vazia, servidor localhost e porta 3306.
+Se seu MySQL usar outros dados, configure DB_NAME, DB_USER, DB_PASS, DB_HOST e DB_PORT antes de iniciar o site. Para personalizar a chave de sessão, configure SESSION_SECRET.

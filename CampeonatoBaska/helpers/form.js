@@ -42,12 +42,13 @@ function montarCampos(definicao, valores = {}) {
     });
 }
 
-function renderFormulario(res, { titulo, subtitulo, acao, voltar, definicao, valores, erro, status = 200 }) {
+function renderFormulario(res, { titulo, subtitulo, acao, voltar, definicao, valores, erro, status = 200, submitLabel = 'Salvar registro' }) {
     res.status(status).render('formulario', {
         titulo,
         subtitulo,
         acao,
         voltar,
+        submitLabel,
         erro,
         campos: montarCampos(definicao, valores)
     });

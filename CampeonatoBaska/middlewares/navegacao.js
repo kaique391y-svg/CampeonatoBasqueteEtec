@@ -6,7 +6,9 @@ const MAPA = {
     partidas: 'partidas',
     atletas: 'atletas',
     arbitros: 'arbitros',
-    arbitragem: 'arbitros'
+    arbitragem: 'arbitragem',
+    estatisticas: 'estatisticas',
+    admin: 'admin'
 };
 
 module.exports = function navegacao(req, res, next) {

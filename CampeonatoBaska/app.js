@@ -4,6 +4,8 @@ const path = require('path');
 const { sequelize } = require('./models'); // Importa a conexão e os models da pasta models/index.js
 const helpers = require('./helpers/handlebars');
 const navegacao = require('./middlewares/navegacao');
+const session = require('express-session');
+const { carregarUsuario, exigirLogin } = require('./middlewares/auth');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -23,6 +25,14 @@ app.use(express.static(path.join(__dirname, 'public')));
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 
+app.use(session({
+    secret: process.env.SESSION_SECRET || 'troque-esta-frase-secreta',
+    resave: false,
+    saveUninitialized: false,
+    cookie: { maxAge: 2 * 60 * 60 * 1000, httpOnly: true, sameSite: 'lax' }
+}));
+app.use(carregarUsuario);
+
 // Marca o item ativo do menu
 app.use(navegacao);
 
@@ -30,13 +40,15 @@ app.use(navegacao);
 // ROTAS
 // ==========================================
 app.use('/', require('./routes/homeRoutes'));
-app.use('/eventos', require('./routes/eventoRoutes'));
-app.use('/equipes', require('./routes/equipeRoutes'));
-app.use('/partidas', require('./routes/partidaRoutes'));
-app.use('/atletas', require('./routes/atletaRoutes'));
-app.use('/arbitros', require('./routes/arbitroRoutes'));
-app.use('/arbitragem', require('./routes/arbitragemRoutes'));
-app.use('/estatisticas', require('./routes/estatisticaRoutes'));
+app.use('/', require('./routes/authRoutes'));
+app.use('/admin', exigirLogin, require('./routes/adminRoutes'));
+app.use('/eventos', exigirLogin, require('./routes/eventoRoutes'));
+app.use('/equipes', exigirLogin, require('./routes/equipeRoutes'));
+app.use('/partidas', exigirLogin, require('./routes/partidaRoutes'));
+app.use('/atletas', exigirLogin, require('./routes/atletaRoutes'));
+app.use('/arbitros', exigirLogin, require('./routes/arbitroRoutes'));
+app.use('/arbitragem', exigirLogin, require('./routes/arbitragemRoutes'));
+app.use('/estatisticas', exigirLogin, require('./routes/estatisticaRoutes'));
 
 // Página não encontrada
 app.use((req, res) => {

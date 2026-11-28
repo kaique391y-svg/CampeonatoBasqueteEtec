@@ -1,4 +1,6 @@
-const { Equipe } = require('../models');
+const { Op } = require('sequelize');
+const { Equipe, Partida, Atleta, EstatisticaPartida, Arbitragem, sequelize } = require('../models');
+const adicionarCrud = require('./crudHelpers');
 const { filtrar, limparCampos, renderFormulario, mensagemErroBanco } = require('../helpers/form');
 
 const CAMPOS = [
@@ -42,5 +44,20 @@ const EquipeController = {
         }
     }
 };
+
+adicionarCrud(EquipeController, {
+    Model: Equipe, campos: CAMPOS, caminho: 'equipes', nome: 'Equipe',
+    remover: async (equipe) => sequelize.transaction(async (transaction) => {
+        const partidas = await Partida.findAll({ where: { [Op.or]: [{ equipe_casa_id: equipe.id_equipe }, { equipe_visitante_id: equipe.id_equipe }] }, attributes: ['id_partida'], raw: true, transaction });
+        const ids = partidas.map((p) => p.id_partida);
+        if (ids.length) {
+            await EstatisticaPartida.destroy({ where: { partida_id: ids }, transaction });
+            await Arbitragem.destroy({ where: { partida_id: ids }, transaction });
+            await Partida.destroy({ where: { id_partida: ids }, transaction });
+        }
+        await Atleta.update({ equipe_id: null }, { where: { equipe_id: equipe.id_equipe }, transaction });
+        await Equipe.destroy({ where: { id_equipe: equipe.id_equipe }, transaction });
+    })
+});
 
 module.exports = EquipeController;

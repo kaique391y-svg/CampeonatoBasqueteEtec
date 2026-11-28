@@ -26,9 +26,9 @@
     </div>
 
     {{#if semArbitros}}
-    <p class="vazio">Nenhum árbitro cadastrado. <a href="/arbitros/novo">Cadastre um árbitro</a> para definir a arbitragem.</p>
+    <p class="vazio">Nenhum árbitro cadastrado. {{#if usuario.admin}}<a href="/arbitros/novo">Cadastre um árbitro</a> para definir a arbitragem.{{else}}A arbitragem será exibida quando houver árbitros cadastrados.{{/if}}</p>
     {{else}}
-    <form method="post" action="/arbitragem">
+    {{#if usuario.admin}}<form method="post" action="/arbitragem">
         <input type="hidden" name="partida_id" value="{{partida.id_partida}}">
         <div class="arbitragem-grid">
             <div class="papel">
@@ -60,10 +60,12 @@
             <button class="button" type="submit">Salvar arbitragem</button>
         </div>
     </form>
+    {{#if temArbitragem}}<form method="post" action="/arbitragem/{{partida.id_partida}}/excluir" onsubmit="return confirm('Remover arbitragem desta partida?')"><button class="button button-perigo" type="submit">Remover arbitragem desta partida</button></form>{{/if}}
+    {{/if}}
     {{/if}}
 
     <p class="nota-regra">Uma partida recebe um registro de arbitragem: principal obrigatório, auxiliar e comissário opcionais.</p>
     {{else}}
-    <p class="vazio">Nenhuma partida cadastrada. <a href="/partidas/novo">Agende uma partida</a> para definir a arbitragem.</p>
+    <p class="vazio">Nenhuma partida cadastrada. {{#if usuario.admin}}<a href="/partidas/novo">Agende uma partida</a> para definir a arbitragem.{{else}}A arbitragem aparecerá quando houver partidas.{{/if}}</p>
     {{/if}}
 </section>

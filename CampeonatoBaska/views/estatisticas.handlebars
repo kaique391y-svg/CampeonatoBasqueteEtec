@@ -4,6 +4,9 @@
         <p>Desempenho individual por atleta e jogo</p>
     </header>
 
+    {{#if ok}}<div class="alerta alerta-ok">{{#if (eq ok "atualizado")}}Estatística atualizada.{{else}}{{#if (eq ok "excluido")}}Estatística excluída.{{else}}Estatística salva.{{/if}}{{/if}}</div>{{/if}}
+    {{#if erro}}<div class="alerta alerta-erro">{{#if (eq erro "atleta")}}O atleta precisa pertencer a uma das equipes desta partida.{{else}}{{#if (eq erro "duplicada")}}Já existe uma estatística para este atleta nesta partida.{{else}}Confira os dados informados.{{/if}}{{/if}}</div>{{/if}}
+
     {{#if partida}}
     <div class="jogo-card">
         <span class="rotulo">Jogo</span>
@@ -36,6 +39,7 @@
                     <th scope="col" class="num">Ast</th>
                     <th scope="col" class="num">Faltas</th>
                     <th scope="col" class="num">Min</th>
+                    {{#if @root.usuario.admin}}<th scope="col">Ações</th>{{/if}}
                 </tr>
             </thead>
             <tbody>
@@ -48,6 +52,7 @@
                     <td class="num">{{assistencias}}</td>
                     <td class="num">{{faltas}}</td>
                     <td class="num">{{decimal minutos_jogados}}</td>
+                    {{#if @root.usuario.admin}}<td><form class="em-linha" method="post" action="/estatisticas/{{id_estatistica}}/editar"><input type="hidden" name="partida_id" value="{{partida_id}}"><input type="hidden" name="atleta_id" value="{{atleta_id}}"><input class="controle campo-numero" name="pontos" type="number" min="0" value="{{pontos}}" aria-label="Pontos"><input class="controle campo-numero" name="rebotes" type="number" min="0" value="{{rebotes}}" aria-label="Rebotes"><input class="controle campo-numero" name="assistencias" type="number" min="0" value="{{assistencias}}" aria-label="Assistências"><input class="controle campo-numero" name="faltas" type="number" min="0" value="{{faltas}}" aria-label="Faltas"><input class="controle campo-numero" name="minutos_jogados" type="number" min="0" step="0.01" value="{{minutos_jogados}}" aria-label="Minutos"><input class="controle campo-numero" name="turnovers" type="number" min="0" value="{{turnovers}}" aria-label="Turnovers"><button class="button button-pequeno" type="submit">Salvar</button></form><form method="post" action="/estatisticas/{{id_estatistica}}/excluir" onsubmit="return confirm('Excluir esta estatística?')"><button class="button button-pequeno button-perigo" type="submit">Excluir</button></form></td>{{/if}}
                 </tr>
                 {{/each}}
             </tbody>
@@ -57,8 +62,15 @@
     <p class="vazio">Ainda não há estatísticas registradas para esta partida.</p>
     {{/if}}
 
+    {{#if usuario.admin}}
+    <form class="formulario" method="post" action="/estatisticas">
+        <h2>Lançar estatística</h2><input type="hidden" name="partida_id" value="{{partida.id_partida}}">
+        <div class="campos"><div class="campo campo-largo"><label for="atleta_id">Atleta</label><select class="controle" id="atleta_id" name="atleta_id" required><option value="">Escolha um atleta</option>{{#each atletas}}<option value="{{id_atleta}}">{{nome}}</option>{{/each}}</select></div>
+        <div class="campo"><label>Pontos</label><input class="controle" type="number" min="0" name="pontos" value="0"></div><div class="campo"><label>Rebotes</label><input class="controle" type="number" min="0" name="rebotes" value="0"></div><div class="campo"><label>Assistências</label><input class="controle" type="number" min="0" name="assistencias" value="0"></div><div class="campo"><label>Faltas</label><input class="controle" type="number" min="0" name="faltas" value="0"></div><div class="campo"><label>Minutos</label><input class="controle" type="number" min="0" step="0.01" name="minutos_jogados"></div><div class="campo"><label>Turnovers</label><input class="controle" type="number" min="0" name="turnovers" value="0"></div></div><div class="formulario-acoes"><button class="button" type="submit">Lançar estatística</button></div>
+    </form>{{/if}}
+
     <p class="nota-regra">Estatísticas registradas por atleta e partida.</p>
     {{else}}
-    <p class="vazio">Nenhuma partida cadastrada. <a href="/partidas/novo">Agende uma partida</a> para acompanhar as estatísticas.</p>
+    <p class="vazio">Nenhuma partida cadastrada. {{#if usuario.admin}}<a href="/partidas/novo">Agende uma partida</a> para acompanhar as estatísticas.{{else}}As estatísticas aparecerão aqui quando houver partidas.{{/if}}</p>
     {{/if}}
 </section>

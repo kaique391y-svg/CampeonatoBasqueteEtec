@@ -1,4 +1,5 @@
-const { Atleta, Equipe } = require('../models');
+const { Atleta, Equipe, EstatisticaPartida } = require('../models');
+const adicionarCrud = require('./crudHelpers');
 const { filtrar, limparCampos, renderFormulario, mensagemErroBanco } = require('../helpers/form');
 
 // As opções de equipe vêm do banco, por isso os campos são montados numa função
@@ -57,5 +58,13 @@ const AtletaController = {
         }
     }
 };
+
+adicionarCrud(AtletaController, {
+    Model: Atleta, carregarCampos, caminho: 'atletas', nome: 'Atleta',
+    remover: async (atleta) => {
+        await EstatisticaPartida.destroy({ where: { atleta_id: atleta.id_atleta } });
+        await Atleta.destroy({ where: { id_atleta: atleta.id_atleta } });
+    }
+});
 
 module.exports = AtletaController;

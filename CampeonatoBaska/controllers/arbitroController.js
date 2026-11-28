@@ -1,4 +1,5 @@
-const { Arbitro } = require('../models');
+const { Arbitro, Arbitragem, sequelize } = require('../models');
+const adicionarCrud = require('./crudHelpers');
 const { filtrar, limparCampos, renderFormulario, mensagemErroBanco } = require('../helpers/form');
 
 const CAMPOS = [
@@ -50,5 +51,21 @@ const ArbitroController = {
         }
     }
 };
+
+function cpfValido(dados) {
+    const digitos = String(dados.cpf || '').replace(/\D/g, '');
+    if (digitos.length !== 11) return 'Informe um CPF com 11 dígitos.';
+    dados.cpf = `${digitos.slice(0, 3)}.${digitos.slice(3, 6)}.${digitos.slice(6, 9)}-${digitos.slice(9)}`;
+    return null;
+}
+adicionarCrud(ArbitroController, {
+    Model: Arbitro, campos: CAMPOS, caminho: 'arbitros', nome: 'Árbitro', validar: cpfValido,
+    remover: async (arbitro) => sequelize.transaction(async (transaction) => {
+        await Arbitragem.destroy({ where: { arbitro_principal_id: arbitro.id_arbitro }, transaction });
+        await Arbitragem.update({ arbitro_auxiliar_id: null }, { where: { arbitro_auxiliar_id: arbitro.id_arbitro }, transaction });
+        await Arbitragem.update({ comissario_id: null }, { where: { comissario_id: arbitro.id_arbitro }, transaction });
+        await Arbitro.destroy({ where: { id_arbitro: arbitro.id_arbitro }, transaction });
+    })
+});
 
 module.exports = ArbitroController;

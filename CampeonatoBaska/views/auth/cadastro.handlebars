@@ -1,0 +1,13 @@
+<section class="pagina pagina-estreita">
+    <header class="pagina-topo"><h1>Criar conta</h1><p>Cadastre-se para consultar o campeonato.</p></header>
+    {{#if erro}}<div class="alerta alerta-erro" role="alert">{{erro}}</div>{{/if}}
+    <form class="formulario" method="post" action="/cadastro">
+        <div class="campos">
+            <div class="campo campo-largo"><label for="nome">Nome</label><input class="controle" id="nome" name="nome" type="text" maxlength="100" required value="{{valores.nome}}" autocomplete="name"></div>
+            <div class="campo campo-largo"><label for="email">E-mail</label><input class="controle" id="email" name="email" type="email" required value="{{valores.email}}" autocomplete="email"></div>
+            <div class="campo campo-largo"><label for="senha">Senha (mínimo 6 caracteres)</label><input class="controle" id="senha" name="senha" type="password" minlength="6" required autocomplete="new-password"></div>
+            <div class="campo campo-largo"><label for="confirmacao">Confirme a senha</label><input class="controle" id="confirmacao" name="confirmacao" type="password" minlength="6" required autocomplete="new-password"></div>
+        </div>
+        <div class="formulario-acoes"><button class="button" type="submit">Criar conta</button><a class="link-action" href="/login">Já tenho conta</a></div>
+    </form>
+</section>

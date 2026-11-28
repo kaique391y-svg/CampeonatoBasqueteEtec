@@ -1,10 +1,8 @@
-{{#if ok}}
-<div class="alerta alerta-ok" role="status">Registro salvo com sucesso.</div>
-{{/if}}
+{{#if ok}}<div class="alerta alerta-ok" role="status">{{#if (eq ok "atualizado")}}Registro atualizado com sucesso.{{else}}{{#if (eq ok "excluido")}}Registro excluído com sucesso.{{else}}Registro salvo com sucesso.{{/if}}{{/if}}</div>{{/if}}
 <div class="barra">
     <form class="busca" method="get" action="{{acao}}" role="search">
         <label class="sr-only" for="busca-q">{{placeholder}}</label>
         <input class="controle" id="busca-q" type="search" name="q" value="{{q}}" placeholder="{{placeholder}}">
     </form>
-    <a class="button" href="{{novo}}">+ Novo registro</a>
+    {{#if usuario.admin}}<a class="button" href="{{novo}}">+ Novo registro</a>{{/if}}
 </div>

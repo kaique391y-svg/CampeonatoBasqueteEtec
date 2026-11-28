@@ -32,6 +32,7 @@ async function montarTela(req, res, { erro = null, valores = null, status = 200 
     const opcoes = (selecionado) =>
         arbitros.map((a) => ({ id: a.id_arbitro, nome: a.nome, selecionado: Number(selecionado) === a.id_arbitro }));
 
+    const temArbitragem = Boolean(atual.id_arbitragem);
     res.status(status).render('arbitragem', {
         titulo: 'Arbitragem',
         partida,
@@ -41,6 +42,7 @@ async function montarTela(req, res, { erro = null, valores = null, status = 200 
         auxiliar: opcoes(atual.arbitro_auxiliar_id),
         comissario: opcoes(atual.comissario_id),
         ok: req.query.ok,
+        temArbitragem,
         erro
     });
 }
@@ -75,6 +77,13 @@ const ArbitragemController = {
         else await Arbitragem.create(dados);
 
         res.redirect(`/arbitragem?partida=${partidaId}&ok=1`);
+    },
+    excluir: async (req, res) => {
+        const partidaId = Number(req.params.partidaId);
+        const registro = await Arbitragem.findOne({ where: { partida_id: partidaId } });
+        if (!registro) return res.status(404).render('erro', { titulo: 'Arbitragem não encontrada', codigo: 404, mensagem: 'Esta partida não possui arbitragem cadastrada.' });
+        await Arbitragem.destroy({ where: { partida_id: partidaId } });
+        res.redirect(`/arbitragem?partida=${partidaId}&ok=excluido`);
     }
 };
 

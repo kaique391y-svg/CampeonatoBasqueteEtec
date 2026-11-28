@@ -1,4 +1,5 @@
-const { Partida, Equipe, Evento } = require('../models');
+const { Partida, Equipe, Evento, EstatisticaPartida, Arbitragem } = require('../models');
+const adicionarCrud = require('./crudHelpers');
 const { dataCurta, hora } = require('../helpers/handlebars');
 const { filtrar, limparCampos, renderFormulario, mensagemErroBanco } = require('../helpers/form');
 
@@ -78,5 +79,15 @@ const PartidaController = {
         renderFormulario(res, formulario(campos, { valores: dados, erro, status: 400 }));
     }
 };
+
+adicionarCrud(PartidaController, {
+    Model: Partida, carregarCampos, caminho: 'partidas', nome: 'Partida',
+    validar: (d) => d.equipe_casa_id && d.equipe_visitante_id && String(d.equipe_casa_id) === String(d.equipe_visitante_id) ? 'A equipe da casa e a visitante precisam ser diferentes.' : null,
+    remover: async (partida) => {
+        await EstatisticaPartida.destroy({ where: { partida_id: partida.id_partida } });
+        await Arbitragem.destroy({ where: { partida_id: partida.id_partida } });
+        await Partida.destroy({ where: { id_partida: partida.id_partida } });
+    }
+});
 
 module.exports = PartidaController;

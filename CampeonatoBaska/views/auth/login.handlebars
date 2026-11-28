@@ -1,0 +1,12 @@
+<section class="pagina pagina-estreita">
+    <header class="pagina-topo"><h1>Entrar</h1><p>Acesse sua conta do Campeonato ETECAMP.</p></header>
+    {{#if erro}}<div class="alerta alerta-erro" role="alert">{{erro}}</div>{{/if}}
+    <form class="formulario" method="post" action="/login">
+        <div class="campos">
+            <div class="campo campo-largo"><label for="email">E-mail</label><input class="controle" id="email" name="email" type="email" required autocomplete="email"></div>
+            <div class="campo campo-largo"><label for="senha">Senha</label><input class="controle" id="senha" name="senha" type="password" required autocomplete="current-password"></div>
+        </div>
+        <div class="formulario-acoes"><button class="button" type="submit">Entrar</button><a class="link-action" href="/cadastro">Criar conta</a></div>
+    </form>
+    <p class="nota-regra">Conta de demonstração admin: <strong>admin@etecamp.com</strong> / <strong>admin123</strong>. Conta comum: <strong>usuario@etecamp.com</strong> / <strong>123456</strong>.</p>
+</section>
